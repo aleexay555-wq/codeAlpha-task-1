@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basic Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="visually-hidden">Calculator</h1>
+    <h2>perform calculations here</h2>
+
+    <section class="display" aria-live="polite" aria-atomic="true">
+      <div id="preview" class="preview" role="status" aria-live="polite" aria-atomic="true">0</div>
+      <div id="screen" class="screen" role="textbox" aria-label="Calculator display" tabindex="0">0</div>
+    </section>
+
+    <section class="keys" role="group" aria-label="Calculator keys">
+      <!-- Scientific row A -->
+      <button data-action="toggle-deg" class="key key--toggle" aria-pressed="true" title="Toggle Degrees/Radians">DEG</button>
+      <button data-fn="sin" class="key" title="sin(x)">sin</button>
+      <button data-fn="cos" class="key" title="cos(x)">cos</button>
+      <button data-fn="tan" class="key" title="tan(x)">tan</button>
+
+      <!-- Scientific row B -->
+      <button data-fn="ln" class="key" title="ln(x)">ln</button>
+      <button data-fn="log" class="key" title="log10(x)">log</button>
+      <button data-fn="sqrt" class="key" title="√x">√</button>
+      <button data-fn="square" class="key" title="x²">x²</button>
+
+      <!-- Scientific row C -->
+      <button data-fn="pow" class="key" title="x^y">x^y</button>
+      <button data-fn="fact" class="key" title="n!">n!</button>
+      <button data-fn="pi" class="key" title="π">π</button>
+      <button data-fn="euler" class="key" title="Euler's number">E</button>
+
+      <!-- Scientific row D -->
+      <button data-fn="inv" class="key" title="1/x">1/x</button>
+      <button data-fn="percent" class="key" title="Percent">%</button>
+      <button data-fn="sign" class="key" title="Toggle sign">±</button>
+      <div></div>
+      <button data-action="clear" class="key key--fn" aria-label="Clear" title="Clear (Esc)">C</button>
+      <button data-action="backspace" class="key key--fn" aria-label="Backspace" title="Backspace (Backspace)">⌫</button>
+      <button data-value="(" class="key" aria-label="Left parenthesis">(</button>
+      <button data-value=")" class="key" aria-label="Right parenthesis">)</button>
+
+      <button data-value="7" class="key">7</button>
+      <button data-value="8" class="key">8</button>
+      <button data-value="9" class="key">9</button>
+      <button data-value="÷" class="key key--op" aria-label="Divide" title="Divide (/)">÷</button>
+
+      <button data-value="4" class="key">4</button>
+      <button data-value="5" class="key">5</button>
+      <button data-value="6" class="key">6</button>
+      <button data-value="×" class="key key--op" aria-label="Multiply" title="Multiply (*)">×</button>
+
+      <button data-value="1" class="key">1</button>
+      <button data-value="2" class="key">2</button>
+      <button data-value="3" class="key">3</button>
+      <button data-value="−" class="key key--op" aria-label="Subtract" title="Subtract (-)">−</button>
+
+      <button data-value="0" class="key">0</button>
+      <button data-value="." class="key">.</button>
+      <button data-value="+" class="key key--op" aria-label="Add" title="Add (+)">+</button>
+      <button data-action="equals" class="key key--eq" aria-label="Equals" title="Equals (Enter)">=</button>
+    </section>
+
+    <p class="hint">Tip: Use your keyboard: 0-9, + - * /, Enter, Backspace, Esc.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #0F0E0E;        /* custom dark */
+  --panel: #541212;     /* custom panel */
+  --panel-2: #3b0d0d;   /* darker panel */
+  --text: #EEEEEE;      /* custom text */
+  --subtext: #cfcfcf;   /* lighter subtext */
+  --accent: #468A9A;    /* custom accent */
+  --accent-2: #5FB3C5;  /* lighter accent */
+  --danger: #f87171;    /* keep */
+  --ring: rgba(70, 138, 154, 0.6);
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1000px 600px at 20% 0%, #1a1212, var(--bg));
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+
+.app {
+  width: min(92vw, 420px);
+  background: linear-gradient(180deg, rgba(84,18,18,0.92), rgba(34,9,9,0.9));
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+.display {
+  background: linear-gradient(180deg, #2a1414, #1d0f0f);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+  min-height: 92px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.preview {
+  color: var(--subtext);
+  font-size: 0.95rem;
+  min-height: 1.2em;
+  text-align: right;
+}
+
+.screen {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.6rem, 4.5vw + 1rem, 2.6rem);
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key--toggle {
+  background: linear-gradient(180deg, #16343a, #10262b);
+  border: 1px solid rgba(70, 138, 154, 0.35);
+  color: var(--text);
+}
+.key--toggle[aria-pressed="false"] {
+  background: linear-gradient(180deg, #2a0f0f, #1c0a0a);
+  color: var(--text);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.key {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 12px;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--panel-2), #2a0f0f);
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: transform .06s ease, background .2s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.key:hover { filter: brightness(1.09) saturate(1.05); box-shadow: 0 10px 22px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06); }
+.key:active { transform: translateY(1px) scale(0.995); }
+
+.key--op {
+  background: linear-gradient(180deg, #16343a, #10262b);
+  border-color: rgba(70, 138, 154, 0.35);
+  color: var(--text);
+}
+
+.key--fn {
+  background: linear-gradient(180deg, #2a0f13, #1a0b0d);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.key--eq {
+  background: linear-gradient(180deg, #1d3f46, #152e34);
+  border-color: rgba(70, 138, 154, 0.5);
+  box-shadow: 0 6px 22px rgba(70, 138, 154, 0.28), inset 0 1px 0 rgba(255,255,255,0.09);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+}
+
+.hint {
+  color: var(--subtext);
+  text-align: center;
+  margin: 12px 0 4px;
+  font-size: 0.9rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Focus styles & polish */
+.key:focus-visible {
+  outline: 0.12rem solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12), 0 10px 22px rgba(0,0,0,0.35);
+}
+
+.app:hover {
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Subtle decorative vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20% -20% auto -20%;
+  height: 60vh;
+  background: radial-gradient(600px 300px at 20% 0%, rgba(70,138,154,0.12), transparent 60%),
+              radial-gradient(700px 360px at 80% 0%, rgba(95,179,197,0.10), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Responsive tweaks */
+@media (max-width: 380px) {
+  .app { padding: 14px; }
+  .key { padding: 12px 10px; font-size: 1rem; }
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
